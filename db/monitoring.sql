@@ -30,3 +30,9 @@ from monitoring.statement_intervals i
 join monitoring.statements s on s.id = i.statement_id
 where i.interval_end > now() - interval '15 minutes'
 group by s.id;
+
+create or replace view monitoring.intervals_15m as
+select statement_id, interval_end, calls,
+       total_exec_time_ms / calls as mean_exec_time_ms
+from monitoring.statement_intervals
+where interval_end > now() - interval '15 minutes';
