@@ -20,6 +20,8 @@ public class PgStatsReader implements StatsReader {
             WHERE dbid = (SELECT oid FROM pg_database WHERE datname = current_database())
                 AND queryId IS NOT NULL
                 AND query NOT LIKE '%/* db-monitor */%'
+                AND query NOT LIKE 'SET application_name = ''PostgreSQL JDBC Driver''%'
+                AND query NOT LIKE 'SET extra_float_digits%'
             """;
     private static final String INFO_QUERY = """
             SELECT /* db-monitor */ clock_timestamp(), stats_reset
