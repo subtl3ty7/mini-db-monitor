@@ -18,7 +18,7 @@ public class PgMonitoringWriter implements MonitoringWriter {
             ON CONFLICT (user_id, db_id, query_id, top_level)
             DO UPDATE SET query = excluded.query
             RETURNING id
-            """;
+            """; // DO UPDATE rather than DO NOTHING, so returning yields the id for existing rows too.
     private static final String INSERT_INTERVAL = """
             INSERT /* db-monitor */ INTO monitoring.statement_intervals
                 (statement_id, interval_start, interval_end, calls, total_exec_time_ms)

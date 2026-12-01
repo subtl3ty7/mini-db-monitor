@@ -15,7 +15,11 @@ public class Orchestrator {
         this.monitoringWriter = monitoringWriter;
         this.deltaCalculator = deltaCalculator;
     }
-
+    /**
+     * Runs one poll cycle. The first call only records a baseline.
+     * The baseline advances only if reading and writing succeed.
+     * Not thread-safe.
+     */
     public void orchestrate() {
         Snapshot current = statsReader.readStats();
         if (previous != null) {

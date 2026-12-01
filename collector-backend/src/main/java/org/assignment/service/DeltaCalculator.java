@@ -10,7 +10,11 @@ import java.util.List;
 import java.util.Map;
 
 public class DeltaCalculator {
-
+    /**
+     * Computes what each statement did between two snapshots.
+     * New statements, and any statement after a reset, count their current values.
+     * Statements with no calls in the interval are omitted.
+     */
     public List<Delta> calculateDeltas(Snapshot previous, Snapshot current) {
         List<Delta> deltas = new ArrayList<>();
         for (Map.Entry<StatementKey, StatementStats> statementEntry : current.statements().entrySet()) {
